@@ -161,7 +161,7 @@
             color: #aaaaaa;
         }
 
-        /* Vidéo YouTube responsive 16:9 */
+        /* Vidéo responsive 16:9 (YouTube) */
         .video-wrapper {
             position: relative;
             width: 100%;
@@ -169,6 +169,14 @@
             background-color: #000;
             border-radius: 15px;
             overflow: hidden;
+        }
+
+        /* Vidéo verticale (TikTok) */
+        .video-wrapper.tiktok {
+            padding-top: 0;
+            height: 760px;
+            max-width: 340px;
+            margin: 0 auto;
         }
 
         .video-wrapper iframe,
@@ -182,10 +190,27 @@
 
         .no-video {
             display: flex;
+            flex-direction: column;
+            gap: 12px;
             align-items: center;
             justify-content: center;
             color: #888;
             font-size: 15px;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .no-video a {
+            color: white;
+            background-color: #262626;
+            padding: 8px 14px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .no-video a:hover {
+            background-color: #333;
         }
 
         /* Footer */
@@ -229,6 +254,10 @@
 
             .details {
                 width: 100%;
+            }
+
+            .video-wrapper.tiktok {
+                height: 700px;
             }
         }
     </style>
@@ -277,25 +306,77 @@
          * difficulty : Extreme Demon, Insane Demon, etc.
          * attempts   : nombre de tentatives
          * status     : ce que t'as fait dessus
-         * videoId    : l'ID de la vidéo YouTube (la partie après "v=" dans le lien)
-         *              ex: https://www.youtube.com/watch?v=dQw4w9WgXcQ  ->  "dQw4w9WgXcQ"
+         * video      : colle directement le LIEN de la vidéo (YouTube OU TikTok)
+         *              ex YouTube : https://www.youtube.com/watch?v=dQw4w9WgXcQ
+         *              ex YouTube : https://youtu.be/dQw4w9WgXcQ
+         *              ex TikTok  : https://www.tiktok.com/@zeilo29/video/7713301349366271254
+         *              (un simple ID YouTube de 11 caractères marche toujours aussi)
          *              laisse "" si t'as pas encore de vidéo
          */
         const demons = [
-            { name: "Demon 1", creator: "RobTop", difficulty: "Easy Demon", attempts: "2736", status: "Best Hardest", videoId: "https://www.tiktok.com/@zeilo29/video/7713301349366271254" },
-            { name: "Demon 2", creator: "???", difficulty: "???", attempts: "???", status: "???", videoId: "" },
-            { name: "Demon 3", creator: "???", difficulty: "???", attempts: "???", status: "???", videoId: "" },
-            { name: "Demon 4", creator: "???", difficulty: "???", attempts: "???", status: "???", videoId: "" },
-            { name: "Demon 5", creator: "???", difficulty: "???", attempts: "???", status: "???", videoId: "" },
-            { name: "Demon 6", creator: "???", difficulty: "???", attempts: "???", status: "???", videoId: "" },
-            { name: "Demon 7", creator: "???", difficulty: "???", attempts: "???", status: "???", videoId: "" },
-            { name: "Demon 8", creator: "???", difficulty: "???", attempts: "???", status: "???", videoId: "" },
-            { name: "Demon 9", creator: "???", difficulty: "???", attempts: "???", status: "???", videoId: "" },
-            { name: "Demon 10", creator: "???", difficulty: "???", attempts: "???", status: "???", videoId: "" }
+            { name: "Demon 1", creator: "RobTop", difficulty: "Easy Demon", attempts: "2736", status: "Best Hardest", video: "https://www.tiktok.com/@zeilo29/video/7713301349366271254" },
+            { name: "Demon 2", creator: "???", difficulty: "???", attempts: "???", status: "???", video: "" },
+            { name: "Demon 3", creator: "???", difficulty: "???", attempts: "???", status: "???", video: "" },
+            { name: "Demon 4", creator: "???", difficulty: "???", attempts: "???", status: "???", video: "" },
+            { name: "Demon 5", creator: "???", difficulty: "???", attempts: "???", status: "???", video: "" },
+            { name: "Demon 6", creator: "???", difficulty: "???", attempts: "???", status: "???", video: "" },
+            { name: "Demon 7", creator: "???", difficulty: "???", attempts: "???", status: "???", video: "" },
+            { name: "Demon 8", creator: "???", difficulty: "???", attempts: "???", status: "???", video: "" },
+            { name: "Demon 9", creator: "???", difficulty: "???", attempts: "???", status: "???", video: "" },
+            { name: "Demon 10", creator: "???", difficulty: "???", attempts: "???", status: "???", video: "" }
         ];
 
         const menu = document.getElementById("menu");
         const videoBox = document.getElementById("video");
+
+        // Détecte si le lien est YouTube ou TikTok
+        function parseVideo(input) {
+            if (!input) return null;
+            input = String(input).trim();
+
+            // TikTok : lien complet avec l'ID de la vidéo
+            let m = input.match(/tiktok\.com\/(?:@[^\/?#]+\/video|embed(?:\/v2)?)\/(\d+)/i);
+            if (m) return { type: "tiktok", id: m[1], url: input };
+
+            // TikTok : lien court (vm.tiktok.com / tiktok.com/t/...) -> pas d'ID, pas d'embed possible
+            if (/tiktok\.com/i.test(input)) return { type: "tiktok-link", url: input };
+
+            // YouTube : watch?v=, youtu.be, shorts, embed, live
+            m = input.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/i);
+            if (m) return { type: "youtube", id: m[1] };
+
+            // Juste l'ID YouTube
+            if (/^[\w-]{11}$/.test(input)) return { type: "youtube", id: input };
+
+            return null;
+        }
+
+        function makeIframe(src, title, allow) {
+            const iframe = document.createElement("iframe");
+            iframe.src = src;
+            iframe.title = title;
+            iframe.allow = allow;
+            iframe.allowFullscreen = true;
+            iframe.loading = "lazy";
+            return iframe;
+        }
+
+        function showMessage(text, linkUrl) {
+            const box = document.createElement("div");
+            box.className = "no-video";
+            const p = document.createElement("span");
+            p.textContent = text;
+            box.appendChild(p);
+            if (linkUrl && /^https?:\/\//i.test(linkUrl)) {
+                const a = document.createElement("a");
+                a.href = linkUrl;
+                a.target = "_blank";
+                a.rel = "noopener";
+                a.textContent = "Ouvrir sur TikTok";
+                box.appendChild(a);
+            }
+            videoBox.appendChild(box);
+        }
 
         function showDemon(index) {
             const d = demons[index];
@@ -306,20 +387,30 @@
             document.getElementById("d-attempts").textContent = d.attempts;
             document.getElementById("d-status").textContent = d.status;
 
-            // Vidéo YouTube
+            // Vidéo (YouTube ou TikTok)
             videoBox.innerHTML = "";
-            if (d.videoId) {
-                const iframe = document.createElement("iframe");
-                iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(d.videoId);
-                iframe.title = "Vidéo de " + d.name;
-                iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-                iframe.allowFullscreen = true;
-                videoBox.appendChild(iframe);
+            videoBox.classList.remove("tiktok");
+
+            const v = parseVideo(d.video);
+
+            if (!v) {
+                showMessage(d.video ? "Lien pas valide 💀" : "No video at this moment 🥀");
+            } else if (v.type === "youtube") {
+                videoBox.appendChild(makeIframe(
+                    "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.id),
+                    "Vidéo de " + d.name,
+                    "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                ));
+            } else if (v.type === "tiktok") {
+                videoBox.classList.add("tiktok");
+                videoBox.appendChild(makeIframe(
+                    "https://www.tiktok.com/embed/v2/" + encodeURIComponent(v.id),
+                    "Vidéo TikTok de " + d.name,
+                    "fullscreen; encrypted-media; picture-in-picture"
+                ));
             } else {
-                const empty = document.createElement("div");
-                empty.className = "no-video";
-                empty.textContent = "No video at this moment 🥀";
-                videoBox.appendChild(empty);
+                // lien court TikTok
+                showMessage("Lien TikTok court, utilise le lien complet (tiktok.com/@user/video/...) pour l'afficher ici 🙏", v.url);
             }
 
             // Bouton actif
