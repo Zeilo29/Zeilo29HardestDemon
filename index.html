@@ -1,447 +1,76 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Zeilo29 Extreme Demon list !</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            padding-bottom: 50px;
-            background-color: #181818;
-            color: white;
-            font-family: Arial, sans-serif;
-            text-align: center;
-        }
-
-        /* Bande grise du haut */
-        .top-bar {
-            height: 85px;
-            background-color: #202020;
-            border-bottom: 2px solid #111;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 25px;
-        }
-
-        /* Titre en haut à gauche (fixe) */
-        .brand {
-            font-size: 28px;
-            font-weight: 900;
-            white-space: nowrap;
-            color: white;
-            letter-spacing: 1px;
-            text-shadow:
-                2px 2px 0px #000,
-                -2px -2px 0px #000,
-                3px 3px 8px rgba(0, 0, 0, 0.8);
-        }
-
-        /* Discord en haut à droite */
-        .discord-link {
-            color: white;
-            text-decoration: none;
-            font-size: 15px;
-            font-weight: bold;
-            padding: 8px 14px;
-            background-color: #0d0d0d;
-            border-radius: 12px;
-            white-space: nowrap;
-            transition: background-color 0.15s;
-        }
-
-        .discord-link:hover {
-            background-color: #262626;
-        }
-
-        /* Layout : menu à gauche + détails à droite */
-        .layout {
-            width: 90%;
-            max-width: 1100px;
-            margin: 40px auto 0;
-            display: flex;
-            gap: 20px;
-            align-items: flex-start;
-            text-align: left;
-        }
-
-        /* Menu déroulant sur le côté */
-        .side-menu {
-            width: 210px;
-            flex-shrink: 0;
-            max-height: 430px;
-            overflow-y: auto;
-            background-color: #0d0d0d;
-            border-radius: 20px;
-            padding: 10px;
-        }
-
-        .side-menu::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        .side-menu::-webkit-scrollbar-thumb {
-            background: #444;
-            border-radius: 10px;
-        }
-
-        .demon-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            width: 100%;
-            padding: 10px 12px;
-            margin-bottom: 6px;
-            background-color: #1a1a1a;
-            color: white;
-            border: 2px solid transparent;
-            border-radius: 12px;
-            font-size: 14px;
-            font-family: inherit;
-            text-align: left;
-            cursor: pointer;
-            transition: background-color 0.15s, border-color 0.15s;
-        }
-
-        .demon-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .demon-item:hover {
-            background-color: #262626;
-        }
-
-        .demon-item.active {
-            border-color: #ffffff;
-            background-color: #2a2a2a;
-        }
-
-        .demon-rank {
-            font-weight: bold;
-            color: #aaaaaa;
-            min-width: 28px;
-        }
-
-        .demon-item-name {
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        /* Panneau d'infos */
-        .details {
-            flex: 1;
-            min-width: 0;
-            background-color: #0d0d0d;
-            border-radius: 25px;
-            padding: 25px;
-        }
-
-        .details h2 {
-            margin: 0 0 15px;
-            font-size: 24px;
-        }
-
-        .info-list {
-            margin: 0 0 20px;
-            padding: 0;
-            list-style: none;
-            font-size: 15px;
-            line-height: 1.8;
-        }
-
-        .info-list b {
-            color: #aaaaaa;
-        }
-
-        /* Vidéo responsive 16:9 (YouTube) */
-        .video-wrapper {
-            position: relative;
-            width: 100%;
-            padding-top: 56.25%;
-            background-color: #000;
-            border-radius: 15px;
-            overflow: hidden;
-        }
-
-        /* Vidéo verticale (TikTok) */
-        .video-wrapper.tiktok {
-            padding-top: 0;
-            height: 760px;
-            max-width: 340px;
-            margin: 0 auto;
-        }
-
-        .video-wrapper iframe,
-        .video-wrapper .no-video {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
-
-        .no-video {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            align-items: center;
-            justify-content: center;
-            color: #888;
-            font-size: 15px;
-            text-align: center;
-            padding: 15px;
-        }
-
-        .no-video a {
-            color: white;
-            background-color: #262626;
-            padding: 8px 14px;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .no-video a:hover {
-            background-color: #333;
-        }
-
-        /* Footer */
-        footer {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 30px;
-            background-color: #101010;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            font-size: 13px;
-        }
-
-        /* Mobile : menu au-dessus */
-        @media (max-width: 700px) {
-            .top-bar {
-                padding: 0 12px;
-            }
-
-            .brand {
-                font-size: 18px;
-            }
-
-            .discord-link {
-                font-size: 12px;
-                padding: 6px 10px;
-            }
-
-            .layout {
-                flex-direction: column;
-            }
-
-            .side-menu {
-                width: 100%;
-                max-height: 220px;
-            }
-
-            .details {
-                width: 100%;
-            }
-
-            .video-wrapper.tiktok {
-                height: 700px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zeilo29 Demon List</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #080b86;
+      color: #35e65b;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 700;
+    }
+    main {
+      width: min(100%, 520px);
+      min-height: 100vh;
+      padding: 22px 24px;
+      text-align: left;
+    }
+    h1 {
+      margin: 0 0 20px;
+      color: #35e65b;
+      font-size: 23px;
+      letter-spacing: 1px;
+    }
+    ol {
+      margin: 0;
+      padding-left: 27px;
+      color: #fff;
+    }
+    li {
+      padding: 5px 0;
+      color: #fff;
+      font-size: 16px;
+      line-height: 1.25;
+    }
+    a {
+      color: #35e65b;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+      color: #8cff9e;
+    }
+    .creator {
+      color: #fff;
+      font-weight: 500;
+    }
+    @media (max-width: 480px) {
+      main { padding: 18px 15px; }
+      li { font-size: 15px; }
+    }
+  </style>
 </head>
-
 <body>
-
-    <!-- Bande du haut : titre à gauche, Discord à droite -->
-    <div class="top-bar">
-        <div class="brand">Zeilo29 Demon List</div>
-        <a class="discord-link" href=" https://discord.gg/d5zAd6wCa9" target="_blank" rel="noopener">
-            Join the Discord
-        </a>
-    </div>
-
-    <!-- Menu + détails -->
-    <div class="layout">
-
-        <!-- Menu déroulant (rempli par le JS) -->
-        <div class="side-menu" id="menu"></div>
-
-        <!-- Infos + vidéo -->
-        <div class="details">
-            <h2 id="d-name"></h2>
-            <ul class="info-list">
-                <li><b>Créateur :</b> <span id="d-creator"></span></li>
-                <li><b>Difficulté :</b> <span id="d-difficulty"></span></li>
-                <li><b>Attempts :</b> <span id="d-attempts"></span></li>
-                <li><b>Statut :</b> <span id="d-status"></span></li>
-            </ul>
-            <div class="video-wrapper" id="video"></div>
-        </div>
-
-    </div>
-
-    <!-- Footer -->
-    <footer>
-        67-100% Desert Temple 21% in normal mode
-    </footer>
-
-    <script>
-        /*
-         * ====== MODIFIE TES DEMONS ICI ======
-         * name       : nom du level
-         * creator    : qui l'a fait
-         * difficulty : Extreme Demon, Insane Demon, etc.
-         * attempts   : nombre de tentatives
-         * status     : ce que t'as fait dessus
-         * video      : colle directement le LIEN de la vidéo (YouTube OU TikTok)
-         *              ex YouTube : https://www.youtube.com/watch?v=dQw4w9WgXcQ
-         *              ex YouTube : https://youtu.be/dQw4w9WgXcQ
-         *              ex TikTok  : https://www.tiktok.com/@zeilo29/video/7713301349366271254
-         *              (un simple ID YouTube de 11 caractères marche toujours aussi)
-         *              laisse "" si t'as pas encore de vidéo
-         */
-        const demons = [
-            { name: "Demon 1", creator: "RobTop", difficulty: "Easy Demon", attempts: "2736", status: "Best Hardest", video: "https://www.tiktok.com/@zeilo29/video/7713301349366271254" },
-            { name: "Demon 2", creator: "???", difficulty: "???", attempts: "???", status: "???", video: "" },
-            { name: "Demon 3", creator: "???", difficulty: "???", attempts: "???", status: "???", video: "" },
-            { name: "Demon 4", creator: "???", difficulty: "???", attempts: "???", status: "???", video: "" },
-            { name: "Demon 5", creator: "???", difficulty: "???", attempts: "???", status: "???", video: "" },
-            { name: "Demon 6", creator: "???", difficulty: "???", attempts: "???", status: "???", video: "" },
-            { name: "Demon 7", creator: "???", difficulty: "???", attempts: "???", status: "???", video: "" },
-            { name: "Demon 8", creator: "???", difficulty: "???", attempts: "???", status: "???", video: "" },
-            { name: "Demon 9", creator: "???", difficulty: "???", attempts: "???", status: "???", video: "" },
-            { name: "Demon 10", creator: "???", difficulty: "???", attempts: "???", status: "???", video: "" }
-        ];
-
-        const menu = document.getElementById("menu");
-        const videoBox = document.getElementById("video");
-
-        // Détecte si le lien est YouTube ou TikTok
-        function parseVideo(input) {
-            if (!input) return null;
-            input = String(input).trim();
-
-            // TikTok : lien complet avec l'ID de la vidéo
-            let m = input.match(/tiktok\.com\/(?:@[^\/?#]+\/video|embed(?:\/v2)?)\/(\d+)/i);
-            if (m) return { type: "tiktok", id: m[1], url: input };
-
-            // TikTok : lien court (vm.tiktok.com / tiktok.com/t/...) -> pas d'ID, pas d'embed possible
-            if (/tiktok\.com/i.test(input)) return { type: "tiktok-link", url: input };
-
-            // YouTube : watch?v=, youtu.be, shorts, embed, live
-            m = input.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/i);
-            if (m) return { type: "youtube", id: m[1] };
-
-            // Juste l'ID YouTube
-            if (/^[\w-]{11}$/.test(input)) return { type: "youtube", id: input };
-
-            return null;
-        }
-
-        function makeIframe(src, title, allow) {
-            const iframe = document.createElement("iframe");
-            iframe.src = src;
-            iframe.title = title;
-            iframe.allow = allow;
-            iframe.allowFullscreen = true;
-            iframe.loading = "lazy";
-            return iframe;
-        }
-
-        function showMessage(text, linkUrl) {
-            const box = document.createElement("div");
-            box.className = "no-video";
-            const p = document.createElement("span");
-            p.textContent = text;
-            box.appendChild(p);
-            if (linkUrl && /^https?:\/\//i.test(linkUrl)) {
-                const a = document.createElement("a");
-                a.href = linkUrl;
-                a.target = "_blank";
-                a.rel = "noopener";
-                a.textContent = "Ouvrir sur TikTok";
-                box.appendChild(a);
-            }
-            videoBox.appendChild(box);
-        }
-
-        function showDemon(index) {
-            const d = demons[index];
-
-            document.getElementById("d-name").textContent = "#" + (index + 1) + " - " + d.name;
-            document.getElementById("d-creator").textContent = d.creator;
-            document.getElementById("d-difficulty").textContent = d.difficulty;
-            document.getElementById("d-attempts").textContent = d.attempts;
-            document.getElementById("d-status").textContent = d.status;
-
-            // Vidéo (YouTube ou TikTok)
-            videoBox.innerHTML = "";
-            videoBox.classList.remove("tiktok");
-
-            const v = parseVideo(d.video);
-
-            if (!v) {
-                showMessage(d.video ? "Lien pas valide 💀" : "No video at this moment 🥀");
-            } else if (v.type === "youtube") {
-                videoBox.appendChild(makeIframe(
-                    "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.id),
-                    "Vidéo de " + d.name,
-                    "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                ));
-            } else if (v.type === "tiktok") {
-                videoBox.classList.add("tiktok");
-                videoBox.appendChild(makeIframe(
-                    "https://www.tiktok.com/embed/v2/" + encodeURIComponent(v.id),
-                    "Vidéo TikTok de " + d.name,
-                    "fullscreen; encrypted-media; picture-in-picture"
-                ));
-            } else {
-                // lien court TikTok
-                showMessage("Lien TikTok court, utilise le lien complet (tiktok.com/@user/video/...) pour l'afficher ici 🙏", v.url);
-            }
-
-            // Bouton actif
-            document.querySelectorAll(".demon-item").forEach(function (btn, i) {
-                btn.classList.toggle("active", i === index);
-            });
-        }
-
-        // Création des boutons du menu
-        demons.forEach(function (d, i) {
-            const btn = document.createElement("button");
-            btn.className = "demon-item";
-            btn.type = "button";
-
-            const rank = document.createElement("span");
-            rank.className = "demon-rank";
-            rank.textContent = "#" + (i + 1);
-
-            const name = document.createElement("span");
-            name.className = "demon-item-name";
-            name.textContent = d.name;
-
-            btn.appendChild(rank);
-            btn.appendChild(name);
-            btn.addEventListener("click", function () { showDemon(i); });
-            menu.appendChild(btn);
-        });
-
-        // Affiche le premier au chargement
-        showDemon(0);
-    </script>
-
+  <main>
+    <h1>Zeilo29 Demon List</h1>
+    <ol>
+      <!-- Remplace le lien entre guillemets par ton lien YouTube OU TikTok -->
+      <li><a href="https://www.tiktok.com/@zeilo29/video/7713301349366271254" target="_blank" rel="noopener noreferrer">Clubstep</a> <span class="creator">by RobTop   (2736 Attempts)</span></li>
+      <li><a href="COLLE_TON_LIEN_ICI" target="_blank" rel="noopener noreferrer">???</a> <span class="creator">by ???   (0 Attempts)</span></li>
+      <li><a href="COLLE_TON_LIEN_ICI" target="_blank" rel="noopener noreferrer">???</a> <span class="creator">by ???   (0 Attempts)</span></li>
+      <li><a href="COLLE_TON_LIEN_ICI" target="_blank" rel="noopener noreferrer">???</a> <span class="creator">by ???   (0 Attempts)</span></li>
+      <li><a href="COLLE_TON_LIEN_ICI" target="_blank" rel="noopener noreferrer">???</a> <span class="creator">by ???   (0 Attempts)</span></li>
+      <li><a href="COLLE_TON_LIEN_ICI" target="_blank" rel="noopener noreferrer">???</a> <span class="creator">by ???   (0 Attempts)</span></li>
+      <li><a href="COLLE_TON_LIEN_ICI" target="_blank" rel="noopener noreferrer">???</a> <span class="creator">by ???   (0 Attempts)</span></li>
+      <li><a href="COLLE_TON_LIEN_ICI" target="_blank" rel="noopener noreferrer">???</a> <span class="creator">by ???   (0 Attempts)</span></li>
+      <li><a href="COLLE_TON_LIEN_ICI" target="_blank" rel="noopener noreferrer">???</a> <span class="creator">by ???   (0 Attempts)</span></li>
+      <li><a href="COLLE_TON_LIEN_ICI" target="_blank" rel="noopener noreferrer">???</a> <span class="creator">by ???   (0 Attempts)</span></li>
+    </ol>
+  </main>
 </body>
 </html>
