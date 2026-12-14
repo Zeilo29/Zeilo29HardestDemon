@@ -14,9 +14,15 @@
       font-family: Arial, Helvetica, sans-serif;
       font-weight: 700;
     }
-    main {
-      width: min(100%, 520px);
+    .layout {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
       min-height: 100vh;
+    }
+    main {
+      flex: 0 0 520px;
+      max-width: 100%;
       padding: 22px 24px;
       text-align: left;
     }
@@ -37,9 +43,11 @@
       font-size: 16px;
       line-height: 1.25;
     }
+    li.active > a { color: #fff; text-decoration: underline; }
     a {
       color: #35e65b;
       text-decoration: none;
+      cursor: pointer;
     }
     a:hover {
       text-decoration: underline;
@@ -49,28 +57,116 @@
       color: #fff;
       font-weight: 500;
     }
-    @media (max-width: 480px) {
-      main { padding: 18px 15px; }
+
+    /* Image sous le "10." */
+    .comment-img {
+      display: block;
+      margin: 18px 0 0 -27px;
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      border-radius: 10px;
+    }
+
+    /* Panneau vidéo à droite */
+    #player {
+      flex: 1;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 22px 24px 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #player .frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: 12px;
+      background: #000;
+    }
+    #player .placeholder {
+      color: #35e65b;
+      font-size: 18px;
+      text-align: center;
+      opacity: .7;
+    }
+
+    @media (max-width: 900px) {
+      .layout { flex-direction: column; gap: 0; }
+      main { flex: none; width: 100%; padding: 18px 15px; }
       li { font-size: 15px; }
+      #player {
+        position: static;
+        width: 100%;
+        height: 80vh;
+        padding: 0 15px 20px;
+      }
     }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Zeilo29 Demon List</h1>
-    <ol>
-      <!-- Remplace le lien entre guillemets par ton lien YouTube OU TikTok -->
-      <li><a href="https://www.tiktok.com/@zeilo29/video/7713301349366271254" target="_blank" rel="noopener noreferrer">Clubstep</a> <span class="creator">by RobTop   (2736 Attempts)</span></li>
-      <li><a href="COLLE_TON_LIEN_ICI" target="_blank" rel="noopener noreferrer">???</a> <span class="creator">by ???   (0 Attempts)</span></li>
-      <li><a href="COLLE_TON_LIEN_ICI" target="_blank" rel="noopener noreferrer">???</a> <span class="creator">by ???   (0 Attempts)</span></li>
-      <li><a href="COLLE_TON_LIEN_ICI" target="_blank" rel="noopener noreferrer">???</a> <span class="creator">by ???   (0 Attempts)</span></li>
-      <li><a href="COLLE_TON_LIEN_ICI" target="_blank" rel="noopener noreferrer">???</a> <span class="creator">by ???   (0 Attempts)</span></li>
-      <li><a href="COLLE_TON_LIEN_ICI" target="_blank" rel="noopener noreferrer">???</a> <span class="creator">by ???   (0 Attempts)</span></li>
-      <li><a href="COLLE_TON_LIEN_ICI" target="_blank" rel="noopener noreferrer">???</a> <span class="creator">by ???   (0 Attempts)</span></li>
-      <li><a href="COLLE_TON_LIEN_ICI" target="_blank" rel="noopener noreferrer">???</a> <span class="creator">by ???   (0 Attempts)</span></li>
-      <li><a href="COLLE_TON_LIEN_ICI" target="_blank" rel="noopener noreferrer">???</a> <span class="creator">by ???   (0 Attempts)</span></li>
-      <li><a href="COLLE_TON_LIEN_ICI" target="_blank" rel="noopener noreferrer">???</a> <span class="creator">by ???   (0 Attempts)</span></li>
-    </ol>
-  </main>
+  <div class="layout">
+    <main>
+      <h1>Zeilo29 Demon List</h1>
+      <ol>
+        <!-- Remplace le lien entre guillemets par ton lien YouTube OU TikTok -->
+        <li><a href="https://www.tiktok.com/@zeilo29/video/7713301349366271254">Clubstep</a> <span class="creator">by RobTop   (2736 Attempts)</span></li>
+        <li><a href="COLLE_TON_LIEN_ICI">???</a> <span class="creator">by ???   (0 Attempts)</span></li>
+        <li><a href="COLLE_TON_LIEN_ICI">???</a> <span class="creator">by ???   (0 Attempts)</span></li>
+        <li><a href="COLLE_TON_LIEN_ICI">???</a> <span class="creator">by ???   (0 Attempts)</span></li>
+        <li><a href="COLLE_TON_LIEN_ICI">???</a> <span class="creator">by ???   (0 Attempts)</span></li>
+        <li><a href="COLLE_TON_LIEN_ICI">???</a> <span class="creator">by ???   (0 Attempts)</span></li>
+        <li><a href="COLLE_TON_LIEN_ICI">???</a> <span class="creator">by ???   (0 Attempts)</span></li>
+        <li><a href="COLLE_TON_LIEN_ICI">???</a> <span class="creator">by ???   (0 Attempts)</span></li>
+        <li><a href="COLLE_TON_LIEN_ICI">???</a> <span class="creator">by ???   (0 Attempts)</span></li>
+        <li>
+          <a href="COLLE_TON_LIEN_ICI">???</a> <span class="creator">by ???   (0 Attempts)</span>
+          <!-- Mets ton screenshot dans le même dossier avec ce nom -->
+          <img class="comment-img" src="peak-french-vid.png" alt="Peak French vid - AYO WTF ??">
+        </li>
+      </ol>
+    </main>
+
+    <section id="player">
+      <div class="placeholder"></div>
+    </section>
+  </div>
+
+  <script>
+    const player = document.getElementById('player');
+
+    // Transforme un lien YouTube / TikTok en lien "embed"
+    function toEmbed(url) {
+      let m = url.match(/tiktok\.com\/.*\/video\/(\d+)/);
+      if (m) return 'https://www.tiktok.com/embed/v2/' + m[1];
+
+      m = url.match(/(?:youtube\.com\/watch\?(?:.*&)?v=|youtu\.be\/|youtube\.com\/shorts\/)([\w-]{11})/);
+      if (m) return 'https://www.youtube.com/embed/' + m[1] + '?autoplay=1';
+
+      return null;
+    }
+
+    document.querySelectorAll('ol li > a').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const embed = toEmbed(link.getAttribute('href'));
+
+        document.querySelectorAll('li.active').forEach(li => li.classList.remove('active'));
+        link.parentElement.classList.add('active');
+
+        if (!embed) {
+          player.innerHTML = '<div class="placeholder">nothing at this moment</div>';
+          return;
+        }
+
+        player.innerHTML =
+          '<iframe class="frame" src="' + embed + '" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe>';
+
+        if (window.innerWidth <= 900) player.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
 </body>
 </html>
