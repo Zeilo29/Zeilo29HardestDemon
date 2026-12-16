@@ -58,7 +58,6 @@
       font-weight: 500;
     }
 
-    /* Image sous le "10." */
     .comment-img {
       display: block;
       margin: 18px 0 0 -27px;
@@ -68,7 +67,6 @@
       border-radius: 0px;
     }
 
-    /* Panneau vidéo à droite */
     #player {
       flex: 1;
       position: sticky;
@@ -111,7 +109,6 @@
     <main>
       <h1>Zeilo29 Demon List</h1>
       <ol>
-        <!-- Remplace le lien entre guillemets par ton lien YouTube OU TikTok -->
         <li><a href="https://www.tiktok.com/@zeilo29/video/7713301349366271254">Clubstep</a> <span class="creator">by RobTop   (2736 Attempts)</span></li>
         <li><a href="COLLE_TON_LIEN_ICI">I Made This 4 Fun</a> <span class="creator">by Z3R3P   (griding : 114 att, 25%)</span></li>
         <li><a href="COLLE_TON_LIEN_ICI">???</a> <span class="creator">by ???   (0 Attempts)</span></li>
@@ -123,7 +120,6 @@
         <li><a href="COLLE_TON_LIEN_ICI">???</a> <span class="creator">by ???   (0 Attempts)</span></li>
         <li>
           <a href="COLLE_TON_LIEN_ICI">???</a> <span class="creator">by ???   (0 Attempts)</span>
-          <!-- Mets ton screenshot dans le même dossier avec ce nom -->
           <img class="comment-img" src="peak-french-vid.png" alt="VOXICAT ??!">
         </li>
       </ol>
@@ -137,7 +133,6 @@
   <script>
     const player = document.getElementById('player');
 
-    // Transforme un lien YouTube / TikTok en lien "embed"
     function toEmbed(url) {
       let m = url.match(/tiktok\.com\/.*\/video\/(\d+)/);
       if (m) return 'https://www.tiktok.com/embed/v2/' + m[1];
